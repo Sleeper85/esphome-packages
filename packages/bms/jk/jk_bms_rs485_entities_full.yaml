@@ -1,0 +1,200 @@
+# Updated : 2026.12.23
+# Version : 1.0.0
+# GitHub  : https://github.com/Sleeper85/esphome-packages
+
+# This YAML is free software: you can redistribute it and/or
+# modify it under the terms of the GNU General Public License
+# as published by the Free Software Foundation, either version 3
+# of the License, or (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+# See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program. If not, see <http://www.gnu.org/licenses/gpl.html>.
+
+# Entities of the full level, common to the JK-PB and the JK-B: alarms, protection
+# thresholds, delays and release times.
+# Those tied to a feature that the JK-B does not offer are in jk_bms_rs485_entities_PB_full.yaml.
+
+# +--------------------------------------+
+# | Binary sensors (alarms)              |
+# +--------------------------------------+
+binary_sensor:
+  - platform: jk_rs485_bms
+    jk_rs485_bms_id: jk_rs485_bms${bms_id}
+    alarm_wireres:
+      device_id: bms_${bms_id}
+      name: "alarm WireRes"
+    alarm_mosotp:
+      device_id: bms_${bms_id}
+      name: "alarm MosOTP"
+    alarm_cellquantity:
+      device_id: bms_${bms_id}
+      name: "alarm CellQuantity"
+    alarm_cursensorerr:
+      device_id: bms_${bms_id}
+      name: "alarm CurSensorErr"
+    alarm_cellovp:
+      device_id: bms_${bms_id}
+      name: "alarm CellOVP"
+    alarm_batovp:
+      device_id: bms_${bms_id}
+      name: "alarm BatOVP"
+    alarm_chocp:
+      device_id: bms_${bms_id}
+      name: "alarm ChOCP"
+    alarm_chscp:
+      device_id: bms_${bms_id}
+      name: "alarm ChSCP"
+    alarm_chotp:
+      device_id: bms_${bms_id}
+      name: "alarm ChOTP"
+    alarm_chutp:
+      device_id: bms_${bms_id}
+      name: "alarm ChUTP"
+    alarm_cpuauxcommuerr:
+      device_id: bms_${bms_id}
+      name: "alarm CPUAuxCommuErr"
+    alarm_celluvp:
+      device_id: bms_${bms_id}
+      name: "alarm CellUVP"
+    alarm_batuvp:
+      device_id: bms_${bms_id}
+      name: "alarm BatUVP"
+    alarm_dchocp:
+      device_id: bms_${bms_id}
+      name: "alarm DchOCP"
+    alarm_dchscp:
+      device_id: bms_${bms_id}
+      name: "alarm DchSCP"
+    alarm_dchotp:
+      device_id: bms_${bms_id}
+      name: "alarm DchOTP"
+    alarm_chargemos:
+      device_id: bms_${bms_id}
+      name: "alarm ChargeMOS"
+    alarm_dischargemos:
+      device_id: bms_${bms_id}
+      name: "alarm DischargeMOS"
+    alarm_gpsdisconneted:
+      device_id: bms_${bms_id}
+      name: "alarm GPSDisconneted"
+    alarm_modifypwdintime:
+      device_id: bms_${bms_id}
+      name: "alarm ModifyPWDinTime"
+    alarm_dischargeonfailed:
+      device_id: bms_${bms_id}
+      name: "alarm DischargeOnFailed"
+    alarm_batteryovertemp:
+      device_id: bms_${bms_id}
+      name: "alarm BatteryOverTemp"
+    alarm_temperaturesensoranomaly:
+      device_id: bms_${bms_id}
+      name: "alarm TemperatureSensorAnomaly"
+    alarm_mostempsensorabsent:
+      device_id: bms_${bms_id}
+      name: "alarm MOSTempSensorAbsent"
+    alarm_battempsensor1absent:
+      device_id: bms_${bms_id}
+      name: "alarm BATTempSensor1Absent"
+    alarm_battempsensor2absent:
+      device_id: bms_${bms_id}
+      name: "alarm BATTempSensor2Absent"
+    alarm_battempsensor3absent:
+      device_id: bms_${bms_id}
+      name: "alarm BATTempSensor3Absent"
+
+# +--------------------------------------+
+# | Sensors                              |
+# +--------------------------------------+
+sensor:
+  - platform: jk_rs485_bms
+    jk_rs485_bms_id: jk_rs485_bms${bms_id}
+    smart_sleep_time:
+      device_id: bms_${bms_id}
+      name: "smart sleep time"
+    powertube_temperature_protection:
+      device_id: bms_${bms_id}
+      name: "powertube temperature protection"
+    powertube_temperature_protection_recovery:
+      device_id: bms_${bms_id}
+      name: "powertube temperature protection recovery"
+    emergency_time_countdown:
+      device_id: bms_${bms_id}
+      name: "emergency time countdown"
+    discharging_overcurrent_protection_release_time:
+      device_id: bms_${bms_id}
+      name: "discharging overcurrent protection release time"
+    discharging_short_circuit_protection_release_time:
+      device_id: bms_${bms_id}
+      name: "discharging short circuit protection release time"
+    charging_overcurrent_protection_release_time:
+      device_id: bms_${bms_id}
+      name: "charging overcurrent protection release time"
+    charging_short_circuit_protection_release_time:
+      device_id: bms_${bms_id}
+      name: "charging short circuit protection release time"
+    cell_undervoltage_protection_release_time:
+      device_id: bms_${bms_id}
+      name: "cell undervoltage protection release time"
+    cell_overvoltage_protection_release_time:
+      device_id: bms_${bms_id}
+      name: "cell overvoltage protection release time"
+
+# +--------------------------------------+
+# | Numbers (BMS settings)               |
+# +--------------------------------------+
+number:
+  - platform: jk_rs485_bms
+    jk_rs485_bms_id: jk_rs485_bms${bms_id}
+    cell_request_charge_voltage:
+      device_id: bms_${bms_id}
+      name: "cell request charge voltage"
+    cell_request_charge_voltage_time:
+      device_id: bms_${bms_id}
+      name: "cell request charge voltage time"
+    cell_request_float_voltage:
+      device_id: bms_${bms_id}
+      name: "cell request float voltage"
+    cell_request_float_voltage_time:
+      device_id: bms_${bms_id}
+      name: "cell request float voltage time"
+    charging_overcurrent_protection_delay:
+      device_id: bms_${bms_id}
+      name: "charging overcurrent protection delay"
+    charging_overcurrent_protection_recovery_delay:
+      device_id: bms_${bms_id}
+      name: "charging overcurrent protection recovery delay"
+    discharging_overcurrent_protection_delay:
+      device_id: bms_${bms_id}
+      name: "discharging overcurrent protection delay"
+    discharging_overcurrent_protection_recovery_delay:
+      device_id: bms_${bms_id}
+      name: "discharging overcurrent protection recovery delay"
+    short_circuit_protection_delay:
+      device_id: bms_${bms_id}
+      name: "short circuit protection delay"
+    short_circuit_protection_recovery_delay:
+      device_id: bms_${bms_id}
+      name: "short circuit protection recovery delay"
+    charging_overtemperature_protection:
+      device_id: bms_${bms_id}
+      name: "charging overtemperature protection"
+    charging_overtemperature_protection_recovery:
+      device_id: bms_${bms_id}
+      name: "charging overtemperature protection recovery"
+    discharging_overtemperature_protection:
+      device_id: bms_${bms_id}
+      name: "discharging overtemperature protection"
+    discharging_overtemperature_protection_recovery:
+      device_id: bms_${bms_id}
+      name: "discharging overtemperature protection recovery"
+    mos_overtemperature_protection:
+      device_id: bms_${bms_id}
+      name: "mos overtemperature protection"
+    mos_overtemperature_protection_recovery:
+      device_id: bms_${bms_id}
+      name: "mos overtemperature protection recovery"

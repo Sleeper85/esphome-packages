@@ -1,0 +1,73 @@
+# Updated : 2026.12.23
+# Version : 1.0.0
+# GitHub  : https://github.com/Sleeper85/esphome-packages
+
+# This YAML is free software: you can redistribute it and/or
+# modify it under the terms of the GNU General Public License
+# as published by the Free Software Foundation, either version 3
+# of the License, or (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+# See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program. If not, see <http://www.gnu.org/licenses/gpl.html>.
+
+# JK-BMS RS485 sniffer: the ESP32 node connected to the RS485 bus of the JK-BMS (JK-PB, or JK-B with
+# the "JK BMS RS485 Modbus V1.0" protocol on its UART1 port). Declare it once, then one BMS package
+# per BMS on the bus, each with `bms_sniffer_id` set to `sniffer_id`.
+# If no BMS answers at address 0x00 (mode 2), the sniffer acts itself as the master of the bus.
+# Components and documentation: https://github.com/Sleeper85/esphome-jk-rs485-bms
+
+# +--------------------------------------+
+# | Sub-device                           |
+# +--------------------------------------+
+esphome:
+  devices:
+    - id: sniffer_${sniffer_uart_id}
+      name: "${sniffer_name}"
+      relation: via
+
+# +--------------------------------------+
+# | UART                                 |
+# +--------------------------------------+
+# Optional var of this package, passed down to the UART: `uart_flow_control_pin`.
+packages:
+  sniffer_uart: !include
+    file: ../../board/board_options_itf_${sniffer_uart_id}.yaml
+    vars:
+      uart_baud_rate: ${sniffer_baud_rate | default(115200)}
+
+logger:
+  tx_buffer_size: 1024
+
+# +--------------------------------------+
+# | Component settings                   |
+# +--------------------------------------+
+external_components:
+  - source: github://Sleeper85/esphome-jk-rs485-bms@main
+    refresh: 60min
+    components: [ jk_rs485_sniffer, jk_rs485_bms ]
+
+jk_rs485_sniffer:
+  - id: ${sniffer_id}
+    rx_timeout: 500ms
+    uart_id: ${sniffer_uart_id}
+
+# +--------------------------------------+
+# | Component entities                   |
+# +--------------------------------------+
+switch:
+  - platform: template
+    device_id: sniffer_${sniffer_uart_id}
+    name: "Broadcasting BMS settings to all BMS"
+    icon: "mdi:cast"
+    restore_mode: RESTORE_DEFAULT_ON
+    optimistic: true
+    entity_category: config
+    turn_on_action:
+      - lambda: id(${sniffer_id}).set_broadcast_changes_to_all_bms(true);
+    turn_off_action:
+      - lambda: id(${sniffer_id}).set_broadcast_changes_to_all_bms(false);
