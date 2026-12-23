@@ -1,5 +1,5 @@
 # Updated : 2026.12.23
-# Version : 1.0.0
+# Version : 1.0.1
 # GitHub  : https://github.com/Sleeper85/esphome-packages
 
 # This YAML is free software: you can redistribute it and/or
@@ -17,9 +17,14 @@
 
 # JK-BMS RS485 sniffer: the ESP32 node connected to the RS485 bus of the JK-BMS (JK-PB, or JK-B with
 # the "JK BMS RS485 Modbus V1.0" protocol on its UART1 port). Declare it once, then one BMS package
-# per BMS on the bus, each with `bms_sniffer_id` set to `sniffer_id`.
+# per BMS on the bus. Its substitution `sniffer_id` is global: every BMS package uses it.
+# `sniffer_name` (fixed substitution) is the name of the sub-device in Home Assistant.
 # If no BMS answers at address 0x00 (mode 2), the sniffer acts itself as the master of the bus.
 # Components and documentation: https://github.com/Sleeper85/esphome-jk-rs485-bms
+
+substitutions:
+  sniffer_id: "jk_sniffer"
+  sniffer_name: "JK sniffer"
 
 # +--------------------------------------+
 # | Sub-device                           |

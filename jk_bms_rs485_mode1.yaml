@@ -1,5 +1,5 @@
 # Updated : 2026.12.23
-# Version : 1.0.1
+# Version : 1.0.2
 # GitHub  : https://github.com/Sleeper85/esphome-packages
 
 # This YAML is free software: you can redistribute it and/or
@@ -127,8 +127,6 @@ packages:
       # Components and documentation : https://github.com/Sleeper85/esphome-jk-rs485-bms
       - path: 'packages/bms/jk/jk_bms_rs485_sniffer.yaml'
         vars:
-          sniffer_id: 'jk_sniffer'                                  # ID of the sniffer, given to each BMS as `bms_sniffer_id`
-          sniffer_name: 'JK sniffer'                                # Name of the sub-device in Home Assistant
           sniffer_uart_id: 'uart_esp_1'                             # uart_esp_1 / uart_esp_2 / uart_esp_3
           sniffer_baud_rate: '115200'                               # baud rate of the JK-BMS RS485 bus
           # uart_flow_control_pin: ${talk_pin}                      # only if your RS485 transceiver needs a flow control pin
@@ -151,7 +149,6 @@ packages:
           bms_id: '1'                                               # must be a number, prefix of all IDs of this package (bms1_...)
           bms_name: 'JK-BMS 1'                                      # Name of the sub-device in Home Assistant
           bms_address: '0x00'                                       # BMS 1 DIP switch (0x00 = master)
-          bms_sniffer_id: 'jk_sniffer'                              # `sniffer_id` of the sniffer above
           bms_update_interval: '5s'
 
       # BMS 2 (slave)
@@ -160,7 +157,6 @@ packages:
           bms_id: '2'                                               # must be a number, prefix of all IDs of this package (bms2_...)
           bms_name: 'JK-BMS 2'                                      # Name of the sub-device in Home Assistant
           bms_address: '0x01'                                       # BMS 2 address : DIP switch (JK-PB) or `Device Addr.` (JK-B)
-          bms_sniffer_id: 'jk_sniffer'                              # `sniffer_id` of the sniffer above
           bms_update_interval: '5s'
 
       # Add one block per BMS on the bus, with the next `bms_id` and address (max 16 BMS, 0x00 to 0x0F)

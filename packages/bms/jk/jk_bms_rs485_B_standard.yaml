@@ -1,5 +1,5 @@
 # Updated : 2026.12.23
-# Version : 1.0.0
+# Version : 1.0.1
 # GitHub  : https://github.com/Sleeper85/esphome-packages
 
 # This YAML is free software: you can redistribute it and/or
@@ -17,7 +17,7 @@
 
 # JK-B BMS ("JK BMS RS485 Modbus V1.0" protocol on its UART1 port), standard entities.
 # Vars: `bms_id` (a number, prefix of all IDs: bms1_...), `bms_name`, `bms_address` (0x00 to 0x0F),
-# `bms_sniffer_id` (the `sniffer_id` of jk_bms_rs485_sniffer.yaml), `bms_update_interval`.
+# `bms_update_interval`. The sniffer ID is the global substitution `sniffer_id` of jk_bms_rs485_sniffer.yaml.
 
 # +--------------------------------------+
 # | Sub-device                           |
@@ -35,7 +35,7 @@ esphome:
 jk_rs485_bms:
   - id: jk_rs485_bms${bms_id}
     rs485_address: ${bms_address}
-    jk_rs485_sniffer_id: ${bms_sniffer_id}
+    jk_rs485_sniffer_id: ${sniffer_id}
     update_interval: ${bms_update_interval}
 
 # +--------------------------------------+
