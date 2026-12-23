@@ -1,5 +1,5 @@
-# Updated : 2026.11.11
-# Version : 1.1.5
+# Updated : 2026.12.23
+# Version : 1.2.1
 # GitHub  : https://github.com/Sleeper85/esphome-packages
 
 # This YAML is free software: you can redistribute it and/or
@@ -19,7 +19,7 @@ packages:
   sub_device: !include device_base_sub_device.yaml
 
 substitutions:
-  version: "1.2.0"
+  version: "1.2.1"
 
 esphome:
   name: ${hostname}
