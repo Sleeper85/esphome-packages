@@ -1,5 +1,5 @@
-# Updated : 2026.11.11
-# Version : 1.1.4
+# Updated : 2026.12.23
+# Version : 1.1.5
 # GitHub  : https://github.com/Sleeper85/esphome-packages
 
 # This YAML is free software: you can redistribute it and/or
@@ -69,7 +69,7 @@ packages:
   remote_packages:
     url: https://github.com/Sleeper85/esphome-packages
     ref: main
-    refresh: 0s
+    refresh: 60min
     files:
 
   # +------------------------------------------------------------------------------+
