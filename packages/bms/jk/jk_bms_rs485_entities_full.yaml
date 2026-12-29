@@ -1,5 +1,5 @@
-# Updated : 2026.12.23
-# Version : 1.0.0
+# Updated : 2026.12.30
+# Version : 1.0.1
 # GitHub  : https://github.com/Sleeper85/esphome-packages
 
 # This YAML is free software: you can redistribute it and/or
@@ -150,18 +150,6 @@ sensor:
 number:
   - platform: jk_rs485_bms
     jk_rs485_bms_id: jk_rs485_bms${bms_id}
-    cell_request_charge_voltage:
-      device_id: bms_${bms_id}
-      name: "cell request charge voltage"
-    cell_request_charge_voltage_time:
-      device_id: bms_${bms_id}
-      name: "cell request charge voltage time"
-    cell_request_float_voltage:
-      device_id: bms_${bms_id}
-      name: "cell request float voltage"
-    cell_request_float_voltage_time:
-      device_id: bms_${bms_id}
-      name: "cell request float voltage time"
     charging_overcurrent_protection_delay:
       device_id: bms_${bms_id}
       name: "charging overcurrent protection delay"

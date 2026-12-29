@@ -1,0 +1,20 @@
+# Updated : 2026.12.29
+# Version : 1.0.0
+# GitHub  : https://github.com/Sleeper85/esphome-packages
+
+# This YAML is free software: you can redistribute it and/or
+# modify it under the terms of the GNU General Public License
+# as published by the Free Software Foundation, either version 3
+# of the License, or (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+# See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program. If not, see <http://www.gnu.org/licenses/gpl.html>.
+
+# Imported by jk_bms_rs485_standard.yaml when `bms_jk_model` is 'B'.
+# The JK-B has no entity of its own: all of them are in jk_bms_rs485_entities_common.yaml.
+# This file exists so that 'B' is a valid value of `bms_jk_model`.

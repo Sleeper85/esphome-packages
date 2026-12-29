@@ -1,5 +1,5 @@
-# Updated : 2026.12.23
-# Version : 1.0.2
+# Updated : 2026.12.29
+# Version : 1.0.3
 # GitHub  : https://github.com/Sleeper85/esphome-packages
 
 # This YAML is free software: you can redistribute it and/or
@@ -141,18 +141,20 @@ packages:
       # +--------------------------------------------------------------------------+
 
       # BMS 1
-      - path: 'packages/bms/jk/jk_bms_rs485_PB_standard.yaml' # PB_standard / PB_full / B_standard / B_full
+      - path: 'packages/bms/jk/jk_bms_rs485_standard.yaml' # standard / full
         vars:
           bms_id: '1'                                               # must be a number, prefix of all IDs of this package (bms1_...)
           bms_name: 'JK-BMS 1'                                      # Name of the sub-device in Home Assistant
+          bms_jk_model: 'PB'                                        # 'PB' : JK-PB (default) / 'B' : JK-B
           bms_address: '0x01'                                       # BMS 1 address : DIP switch (JK-PB) or `Device Addr.` (JK-B)
           bms_update_interval: '5s'
 
       # BMS 2
-      - path: 'packages/bms/jk/jk_bms_rs485_PB_standard.yaml' # PB_standard / PB_full / B_standard / B_full
+      - path: 'packages/bms/jk/jk_bms_rs485_standard.yaml' # standard / full
         vars:
           bms_id: '2'                                               # must be a number, prefix of all IDs of this package (bms2_...)
           bms_name: 'JK-BMS 2'                                      # Name of the sub-device in Home Assistant
+          bms_jk_model: 'PB'                                        # 'PB' : JK-PB (default) / 'B' : JK-B
           bms_address: '0x02'                                       # BMS 2 address : DIP switch (JK-PB) or `Device Addr.` (JK-B)
           bms_update_interval: '5s'
 

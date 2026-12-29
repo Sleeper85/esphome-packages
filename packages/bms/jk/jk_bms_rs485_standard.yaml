@@ -1,5 +1,5 @@
-# Updated : 2026.12.23
-# Version : 1.0.1
+# Updated : 2026.12.29
+# Version : 1.0.0
 # GitHub  : https://github.com/Sleeper85/esphome-packages
 
 # This YAML is free software: you can redistribute it and/or
@@ -15,9 +15,12 @@
 # You should have received a copy of the GNU General Public License
 # along with this program. If not, see <http://www.gnu.org/licenses/gpl.html>.
 
-# JK-PB BMS, full entities (standard + alarms, protection delays and release times).
+# JK-PB, or JK-B with the "JK BMS RS485 Modbus V1.0" protocol on its UART1 port, standard entities.
 # Vars: `bms_id` (a number, prefix of all IDs: bms1_...), `bms_name`, `bms_address` (0x00 to 0x0F),
-# `bms_update_interval`. The sniffer ID is the global substitution `sniffer_id` of jk_bms_rs485_sniffer.yaml.
+# `bms_update_interval`, `bms_jk_model`: 'PB' (default) or 'B'.
+# The sniffer ID is the global substitution `sniffer_id` of jk_bms_rs485_sniffer.yaml.
+# The entities of one model only are in the fragment named after `bms_jk_model`:
+# a wrong value fails validation, the fragment is not found.
 
 # +--------------------------------------+
 # | Sub-device                           |
@@ -43,6 +46,4 @@ jk_rs485_bms:
 # +--------------------------------------+
 packages:
   jk_bms_common: !include jk_bms_rs485_entities_common.yaml
-  jk_bms_PB: !include jk_bms_rs485_entities_PB.yaml
-  jk_bms_full: !include jk_bms_rs485_entities_full.yaml
-  jk_bms_PB_full: !include jk_bms_rs485_entities_PB_full.yaml
+  jk_bms_model: !include jk_bms_rs485_entities_${bms_jk_model | default('PB')}.yaml

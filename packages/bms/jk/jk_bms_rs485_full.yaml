@@ -1,0 +1,31 @@
+# Updated : 2026.12.29
+# Version : 1.0.0
+# GitHub  : https://github.com/Sleeper85/esphome-packages
+
+# This YAML is free software: you can redistribute it and/or
+# modify it under the terms of the GNU General Public License
+# as published by the Free Software Foundation, either version 3
+# of the License, or (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+# See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program. If not, see <http://www.gnu.org/licenses/gpl.html>.
+
+# JK-PB, or JK-B with the "JK BMS RS485 Modbus V1.0" protocol on its UART1 port, full entities:
+# the standard level, plus the alarms, protection delays and release times.
+# Vars: the same as jk_bms_rs485_standard.yaml, which declares the sub-device and the component.
+# `bms_jk_model`: 'PB' (default) or 'B'. Its value is checked by jk_bms_rs485_standard.yaml.
+
+# +--------------------------------------+
+# | Packages                             |
+# +--------------------------------------+
+packages:
+  jk_bms_standard: !include jk_bms_rs485_standard.yaml
+  jk_bms_full: !include jk_bms_rs485_entities_full.yaml
+  jk_bms_PB_full: !include
+    file: jk_bms_rs485_entities_PB_full.yaml
+    condition: ${bms_jk_model | default('PB') == 'PB'}
